@@ -1,97 +1,225 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# Secure TODO App
 
-# Getting Started
+A React Native TODO application with biometric authentication, built for Frontend Mobile Engineering take-home assignment.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+## 🚀 Features
 
-## Step 1: Start Metro
+- **Biometric Authentication**: Secure access using fingerprint, face recognition, or device passcode
+- **CRUD Operations**: Add, update, delete, and toggle TODO items
+- **Persistent Storage**: Data persists across app restarts using AsyncStorage
+- **Clean Architecture**: Robust state management with React Context API
+- **Responsive UI**: Modern, intuitive user interface with smooth animations
+- **Unit Tests**: Comprehensive test coverage for core functionality
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+## 🏗️ Architecture
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+The application follows clean architecture principles with clear separation of concerns:
 
-```sh
-# Using npm
-npm start
-
-# OR using Yarn
-yarn start
+```
+src/
+├── components/          # React components
+│   ├── AuthGuard.tsx   # Authentication wrapper component
+│   ├── TodoList.tsx    # Main TODO list component
+│   ├── TodoItem.tsx    # Individual TODO item component
+│   └── AddTodoForm.tsx # Modal form for adding TODOs
+├── context/            # React Context providers
+│   ├── AuthContext.tsx # Authentication state management
+│   └── TodoContext.tsx # TODO state management
+└── types/              # TypeScript type definitions
+    └── index.ts        # Shared interfaces and types
 ```
 
-## Step 2: Build and run your app
+## 🔒 Security Features
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
+- **Biometric Authentication**: Uses `expo-local-authentication` for secure access
+- **Authentication Guard**: Protects all TODO operations behind authentication
+- **Secure Storage**: Persistent data storage with AsyncStorage
+- **Input Validation**: Proper validation and sanitization of user inputs
 
-### Android
+## 📱 User Flow
 
-```sh
-# Using npm
-npm run android
+1. **Launch App**: User opens the application
+2. **Authentication**: App prompts for biometric authentication
+3. **TODO Management**: After authentication, user can:
+   - View all TODO items
+   - Add new TODO items with title and optional description
+   - Edit existing TODO items
+   - Mark TODO items as complete/incomplete
+   - Delete TODO items
+4. **Logout**: User can logout to require re-authentication
 
-# OR using Yarn
-yarn android
+## 🛠️ Technology Stack
+
+- **React Native**: Cross-platform mobile development
+- **TypeScript**: Type safety and better developer experience
+- **Expo Local Authentication**: Biometric authentication
+- **AsyncStorage**: Persistent local storage
+- **React Context API**: State management
+- **Jest & React Native Testing Library**: Unit testing
+
+## 📦 Dependencies
+
+### Core Dependencies
+- `react-native`: Core React Native framework
+- `expo-local-authentication`: Biometric authentication
+- `@react-native-async-storage/async-storage`: Data persistence
+- `react-native-safe-area-context`: Safe area handling
+
+### Development Dependencies
+- `typescript`: Type checking
+- `@testing-library/react-native`: Testing utilities
+- `jest`: Testing framework
+- `eslint`: Code linting
+- `prettier`: Code formatting
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+- Node.js >= 20
+- React Native development environment setup
+- iOS Simulator or Android Emulator (or physical device)
+
+### Installation
+
+1. **Clone the repository**
+   ```bash
+   git clone <repository-url>
+   cd RNAssignment
+   ```
+
+2. **Install dependencies**
+   ```bash
+   npm install
+   ```
+
+3. **iOS Setup** (iOS only)
+   ```bash
+   bundle install
+   bundle exec pod install
+   ```
+
+### Running the App
+
+1. **Start Metro bundler**
+   ```bash
+   npm start
+   ```
+
+2. **Run on iOS**
+   ```bash
+   npm run ios
+   ```
+
+3. **Run on Android**
+   ```bash
+   npm run android
+   ```
+
+## 🧪 Testing
+
+Run the test suite:
+
+```bash
+npm test
 ```
 
-### iOS
+Run tests in watch mode:
 
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
-
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
-
-```sh
-bundle install
+```bash
+npm test -- --watch
 ```
 
-Then, and every time you update your native dependencies, run:
+## 📝 Code Quality
 
-```sh
-bundle exec pod install
+The project includes several tools to maintain code quality:
+
+- **ESLint**: Static code analysis
+- **Prettier**: Code formatting
+- **TypeScript**: Type checking
+
+Run linting:
+
+```bash
+npm run lint
 ```
 
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
+## 🏗️ State Management
 
-```sh
-# Using npm
-npm run ios
+The application uses React Context API for state management with two main contexts:
 
-# OR using Yarn
-yarn ios
-```
+### AuthContext
+- Manages authentication state
+- Handles biometric authentication flows
+- Provides authentication methods
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+### TodoContext
+- Manages TODO items state
+- Provides CRUD operations for TODOs
+- Handles data persistence with AsyncStorage
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+## 🔐 Authentication Flow
 
-## Step 3: Modify your app
+1. **App Launch**: Check authentication status
+2. **Biometric Check**: Verify device capabilities
+3. **Authentication Prompt**: Request biometric authentication
+4. **Success/Failure Handling**: Navigate based on result
+5. **Logout**: Clear authentication state
 
-Now that you have successfully run the app, let's make changes!
+## 📱 Components Overview
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+### AuthGuard
+- Wrapper component that protects content
+- Shows authentication screen when not authenticated
+- Handles authentication errors gracefully
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
+### TodoList
+- Main application screen
+- Displays list of TODO items
+- Provides add TODO functionality
+- Shows completion statistics
 
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
+### TodoItem
+- Individual TODO item display
+- Inline editing capabilities
+- Toggle completion status
+- Delete confirmation
 
-## Congratulations! :tada:
+### AddTodoForm
+- Modal form for creating new TODOs
+- Input validation
+- Keyboard-aware design
 
-You've successfully run and modified your React Native App. :partying_face:
+## 🎨 Design Principles
 
-### Now what?
+- **User-Centric**: Intuitive and accessible interface
+- **Security-First**: Authentication required for all operations
+- **Performance**: Efficient rendering and smooth animations
+- **Responsive**: Adaptable to different screen sizes
+- **Consistent**: Uniform design language throughout
 
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
+## 🐛 Error Handling
 
-# Troubleshooting
+The application includes comprehensive error handling:
 
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
+- Authentication failures with user-friendly messages
+- Input validation with clear error indicators
+- Network error handling for future API integration
+- Graceful degradation when biometric authentication is unavailable
 
-# Learn More
+## 🔮 Future Enhancements
 
-To learn more about React Native, take a look at the following resources:
+- Cloud synchronization with secure backend API
+- Collaborative TODO lists with sharing capabilities
+- Advanced categorization and filtering
+- Push notifications for reminders
+- Dark mode support
+- Accessibility improvements
 
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+## 📄 License
+
+This project is created for take-home assignment and is not intended for commercial use.
+
+## 👤 Author
+
+Created as part of Frontend Mobile Engineering assessment.
