@@ -9,8 +9,8 @@ import { Alert } from 'react-native';
 import { TodoItem } from '../src/components/TodoItem';
 import { Todo } from '../src/types';
 
-// Access the mocked Alert
-const mockAlert = Alert.alert as jest.MockedFunction<typeof Alert.alert>;
+// Spy on Alert.alert
+const mockAlert = jest.spyOn(Alert, 'alert').mockImplementation(() => {});
 
 // Sample todo data for testing
 const mockTodo: Todo = {
@@ -32,7 +32,6 @@ const mockProps = {
 describe('TodoItem', () => {
   beforeEach(() => {
     jest.clearAllMocks();
-    mockAlert.mockClear();
   });
 
   it('should render todo item correctly', () => {

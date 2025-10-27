@@ -18,12 +18,9 @@ jest.mock('@react-native-async-storage/async-storage', () => ({
   clear: jest.fn(() => Promise.resolve()),
 }));
 
-// Mock Alert
-jest.mock('react-native', () => {
-  const RN = jest.requireActual('react-native');
-  RN.Alert = { alert: jest.fn() };
-  return RN;
-});
+// Create a mock Alert function and make it globally accessible
+const mockAlert = jest.fn();
+global.mockAlert = mockAlert;
 
 // Silence console warnings in tests
 global.console = {
