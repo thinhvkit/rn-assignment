@@ -1,3 +1,6 @@
 {
-  "name": "RNAssignment"
+  "expo": {
+    "name": "RNAssignment",
+    "version": "1.0.0"
+  }
 }

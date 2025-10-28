@@ -7,6 +7,7 @@ import React, { createContext, useContext, useState, useEffect } from 'react';
 import * as LocalAuthentication from 'expo-local-authentication';
 import { Alert } from 'react-native';
 import { AuthContextType } from '../types';
+import { openSecuritySettings } from '../native/SecuritySettings';
 
 // Create context
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -40,7 +41,10 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         Alert.alert(
           'No Biometric Records',
           'Please set up biometric authentication in your device settings.',
-          [{ text: 'OK' }]
+          [
+            { text: 'Cancel', style: 'cancel' },
+            { text: 'Open Settings', onPress: () => openSecuritySettings() }
+          ]
         );
       }
     } catch (error) {
@@ -58,11 +62,23 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       const hasHardware = await LocalAuthentication.hasHardwareAsync();
       const isEnrolled = await LocalAuthentication.isEnrolledAsync();
 
-      if (!hasHardware || !isEnrolled) {
+      if (!hasHardware) {
         Alert.alert(
           'Authentication Unavailable',
-          'Biometric authentication is not available on this device. Please set up biometric authentication in your device settings.',
+          'This device does not support biometric authentication.',
           [{ text: 'OK' }]
+        );
+        return false;
+      }
+
+      if (!isEnrolled) {
+        Alert.alert(
+          'Authentication Not Set Up',
+          'Please set up biometric authentication in your device settings to continue.',
+          [
+            { text: 'Cancel', style: 'cancel' },
+            { text: 'Open Settings', onPress: () => openSecuritySettings() }
+          ]
         );
         return false;
       }
